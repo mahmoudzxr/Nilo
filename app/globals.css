@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --background-secondary: #f8fafc;
+  --background-dark: #091320;
+  --background-dark-secondary: #1f2a44;
+  --foreground: #0f172a;
+  --foreground-secondary: #475569;
+  --foreground-muted: #64748b;
+  --brand-primary: #10b991;
+  --brand-hover: #34d399;
+  --brand-soft: #d1fae5;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --glass-background: rgb(255 255 255 / 70%);
+  --glass-border: rgb(255 255 255 / 50%);
+  --shadow-soft: 0 4px 12px rgb(0 0 0 / 5%);
+  --shadow-medium: 0 8px 24px rgb(0 0 0 / 8%);
+  --shadow-large: 0 20px 40px rgb(0 0 0 / 12%);
+  /* Dimensional layering — 4-level elevation scale */
+  --elevation-1: 0 1px 3px rgb(15 23 42 / 6%);
+  --elevation-2: 0 6px 16px rgb(15 23 42 / 8%);
+  --elevation-3: 0 14px 32px rgb(15 23 42 / 10%);
+  --elevation-4: 0 24px 56px rgb(15 23 42 / 14%);
+  /* Brand-tinted depth glow for lifted/hovered cards */
+  --glow-brand: 0 18px 48px rgb(16 185 145 / 18%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-dark: var(--background-dark);
+  --color-background-dark-secondary: var(--background-dark-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --text-hero: 4.5rem;
+  --text-display: 3.75rem;
+  --text-heading-1: 3rem;
+  --text-heading-2: 2.25rem;
+  --text-heading-3: 1.875rem;
+  --text-heading-4: 1.5rem;
+  --text-body-large: 1.25rem;
+  --text-body: 1.125rem;
+  --text-body-small: 1rem;
+  --text-caption: 0.875rem;
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-medium: var(--shadow-medium);
+  --shadow-large: var(--shadow-large);
+  --shadow-elevation-1: var(--elevation-1);
+  --shadow-elevation-2: var(--elevation-2);
+  --shadow-elevation-3: var(--elevation-3);
+  --shadow-elevation-4: var(--elevation-4);
+  --shadow-glow-brand: var(--glow-brand);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --breakpoint-xs: 30rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Lenis smooth scroll — when active it owns scrolling; native smooth-scroll
+   yields so the two don't fight. Reduced-motion users never get these classes
+   (Lenis is not initialised), so they keep the native behaviour above. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--foreground);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------------------------
+   Depth & motion utilities (ui-ux-pro-max: Glassmorphism + Dimensional Layering)
+   ------------------------------------------------------------------------- */
+
+/* Frosted-glass surface — backdrop blur 16px, translucent fill, light border.
+   Falls back to a solid translucent surface where backdrop-filter is missing. */
+.glass-panel {
+  background: var(--glass-background);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Establishes a shared 3D space so child transforms read as real depth. */
+.scene-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Soft, brand-tinted ambient light blob for hero / cinematic backgrounds. */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Film grain — a tiled SVG-noise texture over the whole viewport. The layer
+   is oversized (inset: -100%) so the stepped position shifts never expose an
+   edge. Transform-only animation keeps it on the compositor. */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+.film-grain-layer {
+  position: absolute;
+  inset: -100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  animation: film-grain-shift 0.9s steps(1, end) infinite;
+}
+
+@keyframes film-grain-shift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  12.5% {
+    transform: translate3d(-2%, -3%, 0);
+  }
+  25% {
+    transform: translate3d(3%, 1%, 0);
+  }
+  37.5% {
+    transform: translate3d(-1%, 3%, 0);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0);
+  }
+  62.5% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  75% {
+    transform: translate3d(1%, -1%, 0);
+  }
+  87.5% {
+    transform: translate3d(-2%, 1%, 0);
+  }
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Core Skills — scroll-driven word split (x-axis style)
+
+   Each skill row is `<lead> <image> <trail>`. The row toggles `data-active`
+   when it enters a centred band of the viewport (IntersectionObserver in
+   CoreSkills.tsx). The reveal runs entirely on CSS transitions so it stays
+   interruptible as the band sweeps up and down while scrolling
+   (make-interfaces-feel-better: prefer transitions for state changes).
+
+   Sizing is in `em`, inherited from the row's font-size, so the tile and its
+   spacing scale with the fluid clamp() heading — no media-query juggling.
+   ------------------------------------------------------------------------- */
+.skill-word {
+  color: rgb(255 255 255 / 24%);
+  transition-property: color;
+  transition-duration: 600ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-active="true"] .skill-word {
+  color: rgb(255 255 255 / 100%);
+}
+
+.skill-media {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  height: 0.78em;
+  width: 0;
+  margin-inline: 0;
+  overflow: hidden;
+  border-radius: 0.13em;
+  vertical-align: middle;
+  opacity: 0;
+  transform: scale(0.7);
+  filter: blur(8px);
+  transition-property: width, margin, opacity, transform, filter;
+  transition-duration: 720ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3:2 tile → width = 1.5 × height. Margin adds breathing room only when open,
+   so the two words close up to a normal word-space when the row is inactive. */
+[data-active="true"] .skill-media {
+  width: 1.17em;
+  margin-inline: 0.42em;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.skill-media img {
+  /* Subtle 1px edge — pure white at low opacity on dark surfaces, never a
+     tinted neutral (make-interfaces-feel-better #11). */
+  outline: 1px solid rgb(255 255 255 / 10%);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .aurora-blob {
+    animation: none !important;
+    will-change: auto;
+  }
+}
