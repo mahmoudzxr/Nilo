@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Nilo Studio Banner" width="100%" />
+<img src="Docs/banner.png" alt="Nilo Studio Banner" width="100%" />
 
 # Nilo | استوديو هندسة البرمجيات والحلول الرقمية
 
@@ -32,17 +32,17 @@
 
 | Hero & Studio Positioning · الرئيسية | Filterable Work Archive · معرض الأعمال |
 | :---: | :---: |
-| <img src="docs/screenshots/01-nilo-hero.png" alt="Nilo Hero" width="440" /> | <img src="docs/screenshots/02-nilo-work.png" alt="Nilo Work Archive" width="440" /> |
+| <img src="Docs/screenshots/01-nilo-hero.png" alt="Nilo Hero" width="440" /> | <img src="Docs/screenshots/02-nilo-work.png" alt="Nilo Work Archive" width="440" /> |
 
 | Services & Capabilities · الخدمات | Studio Overview · عن نيلو |
 | :---: | :---: |
-| <img src="docs/screenshots/03-nilo-services.png" alt="Nilo Services" width="440" /> | <img src="docs/screenshots/04-nilo-about.png" alt="Nilo About" width="440" /> |
+| <img src="Docs/screenshots/03-nilo-services.png" alt="Nilo Services" width="440" /> | <img src="Docs/screenshots/04-nilo-about.png" alt="Nilo About" width="440" /> |
 
 <div align="center">
 
 | Project Inquiry & Direct Contact · التواصل |
 | :---: |
-| <img src="docs/screenshots/05-nilo-contact.png" alt="Nilo Contact" width="680" /> |
+| <img src="Docs/screenshots/05-nilo-contact.png" alt="Nilo Contact" width="680" /> |
 
 </div>
 
