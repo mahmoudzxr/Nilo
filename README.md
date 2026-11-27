@@ -28,6 +28,14 @@
 
 ---
 
+## 🎬 Live Scroll Animation Walkthrough (عرض حركة الموقع أثناء التمرير)
+
+<div align="center">
+  <img src="Docs/nilo-scroll-demo.gif" alt="Nilo Live Scroll Animations Demo" width="100%" />
+</div>
+
+---
+
 ## 🖥️ Website Showcase — Every Page Explained
 
 | Hero & Studio Positioning · الرئيسية | Filterable Work Archive · معرض الأعمال |
