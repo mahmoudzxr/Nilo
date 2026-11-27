@@ -11,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Modern_UI-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Live Demo](https://img.shields.io/badge/Live_Site-nilo--website--six.vercel.app-1A6B54?style=for-the-badge&logo=vercel&logoColor=white)](https://nilo-website-six.vercel.app)
 
-[🌐 Visit Live Site](https://nilo-website-six.vercel.app) · [🖥️ Visual Showcase](#-website-showcase--every-page-explained) · [🏗️ Tech Stack](#-architecture--tech-stack) · [🚀 Getting Started](#-getting-started)
+[🌐 Visit Live Site](https://nilo-website-six.vercel.app) · [🎬 Scroll Animation Demo](#-live-scroll-animation-walkthrough-عرض-حركة-الموقع-أثناء-التمرير) · [🖥️ Visual Showcase](#-website-showcase--every-page-explained) · [🏗️ Tech Stack](#-architecture--tech-stack) · [🚀 Getting Started](#-getting-started)
 
 </div>
 
